@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login & Signup</title>
+    <style>
+         body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    background: url("images/about_contact.jpg") no-repeat center center fixed;
+    background-size: cover;
+}
+
+        .navbar {
+            background: black;
+            padding: 10px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            display: inline-block;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 40px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: none;
+            background: orange;
+            color: white;
+            font-size: 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: darkorange;
+        }
+
+        .switch {
+            margin-top: 10px;
+            color: blue;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <div class="navbar">
+        <a href="index.html">Home</a>
+        <a href="search.html">Search Movies</a>
+        <a href="reviews.html">User Reviews</a>
+        <a href="watchlist.html">Watchlist</a>
+        <a href="recommendations.html">Recommendations</a>
+        <a href="profile.html">Profile</a>
+    </div>
+
+    <h1>Login & Signup</h1>
+
+    <div class="container">
+        <h2 id="formTitle">Login</h2>
+        <input type="text" id="username" placeholder="Enter Username">
+        <input type="password" id="password" placeholder="Enter Password">
+        <button id="authButton" onclick="authenticate()">Login</button>
+        <p class="switch" onclick="toggleForm()">Don't have an account? Sign Up</p>
+    </div>
+
+    <script>
+        let isLogin = true;
+
+        function toggleForm() {
+            isLogin = !isLogin;
+            document.getElementById("formTitle").innerText = isLogin ? "Login" : "Sign Up";
+            document.getElementById("authButton").innerText = isLogin ? "Login" : "Sign Up";
+            document.querySelector(".switch").innerHTML = isLogin ? "Don't have an account? Sign Up" : "Already have an account? Login";
+        }
+
+        function authenticate() {
+            let username = document.getElementById("username").value.trim();
+            let password = document.getElementById("password").value.trim();
+
+            if (username === "" || password === "") {
+                alert("Please fill in all fields.");
+                return;
+            }
+
+            if (isLogin) {
+                loginUser(username, password);
+            } else {
+                registerUser(username, password);
+            }
+        }
+
+        function registerUser(username, password) {
+            let users = JSON.parse(localStorage.getItem("users")) || {};
+            if (users[username]) {
+                alert("Username already exists! Try logging in.");
+                return;
+            }
+
+            users[username] = password;
+            localStorage.setItem("users", JSON.stringify(users));
+            alert("Signup successful! You can now log in.");
+            toggleForm();
+        }
+
+        function loginUser(username, password) {
+            let users = JSON.parse(localStorage.getItem("users")) || {};
+
+            if (users[username] && users[username] === password) {
+                alert("Login successful!");
+                localStorage.setItem("loggedInUser", username);
+                window.location.href = "profile.html"; // Redirect to Profile page
+            } else {
+                alert("Invalid username or password!");
+            }
+        }
+    </script>
+
+</body>
+</html>

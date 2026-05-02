@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Details</title>
+    <style>
+        /* Apply background */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            background: url("images/about_contact.jpg") no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        /* Movie container */
+        .movie-container {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Movie poster */
+        .movie-poster {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        /* Movie title */
+        h1 {
+            font-size: 1.8rem;
+            margin: 10px 0;
+        }
+
+        /* Rating stars */
+        .stars {
+            font-size: 1.5rem;
+            color: #FFD700;
+            cursor: pointer;
+        }
+
+        /* Trailer button */
+        .trailer-button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            font-size: 1rem;
+            border: none;
+            background: #FF4500;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .trailer-button:hover {
+            background: #D84315;
+        }
+    </style>
+</head>
+<body>
+    <div class="movie-container">
+        <img id="moviePoster" class="movie-poster" alt="Movie Poster">
+        <h1 id="movieTitle"></h1>
+        <p><strong>Director:</strong> <span id="movieDirector"></span></p>
+        <p><strong>Genre:</strong> <span id="movieGenre"></span></p>
+        <p><strong>Release Year:</strong> <span id="movieYear"></span></p>
+
+        <!-- Rating System -->
+        <p><strong>Rate this Movie:</strong></p>
+        <div class="stars" onclick="rateMovie(event)">
+            ★ ★ ★ ★ ★
+        </div>
+
+        <!-- Trailer Button -->
+        <button class="trailer-button" id="trailerButton">🎬 Watch Trailer</button>
+    </div>
+
+    <script>
+        // Movie data
+        const movies = {
+            "Inception": {
+                poster: "https://m.media-amazon.com/images/I/81p+xe8cbnL._AC_SY679_.jpg",
+                director: "Christopher Nolan",
+                genre: "Sci-Fi, Action",
+                year: "2010",
+                trailer: "https://www.youtube.com/watch?v=YoHD9XEInc0"
+            },
+            "Avengers": {
+                poster: "https://m.media-amazon.com/images/I/81ExhpBEbHL._AC_SY679_.jpg",
+                director: "Anthony & Joe Russo",
+                genre: "Action, Sci-Fi",
+                year: "2019",
+                trailer: "https://www.youtube.com/watch?v=TcMBFSGVi1c"
+            },
+            "Interstellar": {
+                poster: "https://m.media-amazon.com/images/I/91kFYg4fX3L._AC_SY679_.jpg",
+                director: "Christopher Nolan",
+                genre: "Sci-Fi, Drama",
+                year: "2014",
+                trailer: "https://www.youtube.com/watch?v=zSWdZVtXT7E"
+            },
+            "Joker": {
+                poster: "https://m.media-amazon.com/images/I/71pxrHZmCNL._AC_SY679_.jpg",
+                director: "Todd Phillips",
+                genre: "Drama, Thriller",
+                year: "2019",
+                trailer: "https://www.youtube.com/watch?v=zAGVQLHvwOY"
+            },
+            "The Batman": {
+                poster: "https://m.media-amazon.com/images/I/71Pn0Wp1LwL._AC_SY679_.jpg",
+                director: "Matt Reeves",
+                genre: "Action, Crime",
+                year: "2022",
+                trailer: "https://www.youtube.com/watch?v=mqqft2x_Aa4"
+            },
+            "Deadpool": {
+                poster: "https://m.media-amazon.com/images/I/61YcTxy3AyL._AC_SY679_.jpg",
+                director: "Tim Miller",
+                genre: "Comedy, Action",
+                year: "2016",
+                trailer: "https://www.youtube.com/watch?v=ONHBaC-pfsk"
+            }
+        };
+
+        // Get movie title from URL
+        const params = new URLSearchParams(window.location.search);
+        const movieTitle = params.get("title");
+
+        if (movieTitle && movies[movieTitle]) {
+            const movie = movies[movieTitle];
+
+            // Populate movie details
+            document.getElementById("moviePoster").src = movie.poster;
+            document.getElementById("movieTitle").innerText = movieTitle;
+            document.getElementById("movieDirector").innerText = movie.director;
+            document.getElementById("movieGenre").innerText = movie.genre;
+            document.getElementById("movieYear").innerText = movie.year;
+            
+            // Trailer button
+            document.getElementById("trailerButton").onclick = function() {
+                window.open(movie.trailer, "_blank");
+            };
+        } else {
+            document.querySelector(".movie-container").innerHTML = "<h1>Movie Not Found</h1>";
+        }
+
+        function rateMovie(event) {
+            alert("Thank you for rating this movie! ⭐");
+        }
+    </script>
+</body>
+</html>

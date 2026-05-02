@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watchlist</title>
+    <style>
+        body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    background: url("images/watchlist.jpg") no-repeat center center fixed;
+    background-size: cover;
+}
+
+        .navbar {
+            background: black;
+            padding: 10px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            display: inline-block;
+        }
+
+        .watchlist-container {
+            max-width: 600px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        input {
+            width: 70%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+        }
+
+        button {
+            padding: 10px;
+            margin-top: 10px;
+            border: none;
+            background: orange;
+            color: white;
+            font-size: 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: darkorange;
+        }
+
+        .movie-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .movie-item {
+            background: lightyellow;
+            margin: 10px auto;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .remove-btn {
+            background: red;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .remove-btn:hover {
+            background: darkred;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <div class="navbar">
+        <a href="index.html">Home</a>
+        <a href="search.html">Search Movies</a>
+        <a href="reviews.html">User Reviews</a>
+        <a href="write-review.html">Write Review</a>
+        <a href="watchlist.html">Watchlist</a>
+        <a href="profile.html">Profile</a>
+    </div>
+
+    <h1>My Watchlist</h1>
+    
+    <div class="watchlist-container">
+        <input type="text" id="movieInput" placeholder="Enter movie name">
+        <button onclick="addToWatchlist()">Add to Watchlist</button>
+
+        <h2>Movies to Watch 🎥</h2>
+        <ul class="movie-list" id="watchlist">
+            <!-- Watchlist movies will appear here -->
+        </ul>
+    </div>
+
+    <script>
+        function addToWatchlist() {
+            let movieName = document.getElementById("movieInput").value.trim();
+            if (movieName === "") {
+                alert("Please enter a movie name!");
+                return;
+            }
+
+            let watchlist = JSON.parse(localStorage.getItem("watchlist")) || [];
+            watchlist.push(movieName);
+            localStorage.setItem("watchlist", JSON.stringify(watchlist));
+
+            document.getElementById("movieInput").value = "";
+            displayWatchlist();
+        }
+
+        function removeFromWatchlist(index) {
+            let watchlist = JSON.parse(localStorage.getItem("watchlist")) || [];
+            watchlist.splice(index, 1);
+            localStorage.setItem("watchlist", JSON.stringify(watchlist));
+            displayWatchlist();
+        }
+
+        function displayWatchlist() {
+            let watchlist = JSON.parse(localStorage.getItem("watchlist")) || [];
+            let watchlistContainer = document.getElementById("watchlist");
+            watchlistContainer.innerHTML = "";
+
+            if (watchlist.length === 0) {
+                watchlistContainer.innerHTML = "<p>No movies in watchlist.</p>";
+                return;
+            }
+
+            watchlist.forEach((movie, index) => {
+                let li = document.createElement("li");
+                li.className = "movie-item";
+                li.innerHTML = `<span>${movie}</span> <button class="remove-btn" onclick="removeFromWatchlist(${index})">Remove</button>`;
+                watchlistContainer.appendChild(li);
+            });
+        }
+
+        window.onload = displayWatchlist;
+    </script>
+
+</body>
+</html>

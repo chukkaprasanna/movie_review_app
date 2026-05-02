@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About & Contact</title>
+    <style>
+        body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    background: url("images/about_contact.jpg") no-repeat center center fixed;
+    background-size: cover;
+}
+
+        .navbar {
+            background: black;
+            padding: 10px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            display: inline-block;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        p {
+            text-align: left;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: none;
+            background: orange;
+            color: white;
+            font-size: 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: darkorange;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <div class="navbar">
+        <a href="index.html">Home</a>
+        <a href="search.html">Search Movies</a>
+        <a href="reviews.html">User Reviews</a>
+        <a href="write-review.html">Write Review</a>
+        <a href="watchlist.html">Watchlist</a>
+        <a href="recommendations.html">Recommendations</a>
+        <a href="profile.html">Profile</a>
+        <a href="about-contact.html">About & Contact</a>
+    </div>
+
+    <h1>About & Contact</h1>
+
+    <div class="container">
+        <h2>About Our App 🎥</h2>
+        <p><strong>Movie Review App</strong> is your one-stop platform for exploring, reviewing, and discovering amazing movies. Whether you're looking for recommendations, user reviews, or a place to save your favorite movies, we've got you covered! 🌟</p>
+    </div>
+
+    <div class="container">
+        <h2>Contact Us 📩</h2>
+        <p>Have any questions or feedback? Fill out the form below, and we'll get back to you soon! 😊</p>
+        <input type="text" id="name" placeholder="Your Name">
+        <input type="email" id="email" placeholder="Your Email">
+        <textarea id="message" rows="4" placeholder="Your Message"></textarea>
+        <button onclick="submitForm()">Send Message</button>
+    </div>
+
+    <script>
+        function submitForm() {
+            let name = document.getElementById("name").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let message = document.getElementById("message").value.trim();
+
+            if (name === "" || email === "" || message === "") {
+                alert("Please fill in all fields!");
+                return;
+            }
+
+            alert("Thank you, " + name + "! Your message has been sent successfully. 😊");
+        }
+    </script>
+
+</body>
+</html>

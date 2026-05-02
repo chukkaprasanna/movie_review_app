@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Movie Recommendations</title>
+    <style>
+        body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    background: url("images/about_contact.jpg") no-repeat center center fixed;
+    background-size: cover;
+}
+
+
+        .navbar {
+            background: black;
+            padding: 10px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            display: inline-block;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        select, button {
+            width: 80%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+        }
+
+        button {
+            background: orange;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: darkorange;
+        }
+
+        .recommendations {
+            margin-top: 20px;
+        }
+
+        .movie-item {
+            background: lightyellow;
+            margin: 10px auto;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <div class="navbar">
+        <a href="index.html">Home</a>
+        <a href="search.html">Search Movies</a>
+        <a href="reviews.html">User Reviews</a>
+        <a href="write-review.html">Write Review</a>
+        <a href="watchlist.html">Watchlist</a>
+        <a href="recommendations.html">Recommendations</a>
+        <a href="profile.html">Profile</a>
+    </div>
+
+    <h1>AI Movie Recommendations 🎥🤖</h1>
+
+    <div class="container">
+        <label for="genreSelect"><strong>Select Your Favorite Genre:</strong></label>
+        <select id="genreSelect">
+            <option value="Action">Action</option>
+            <option value="Comedy">Comedy</option>
+            <option value="Drama">Drama</option>
+            <option value="Horror">Horror</option>
+            <option value="Sci-Fi">Sci-Fi</option>
+        </select>
+        <button onclick="getRecommendations()">Get Recommendations</button>
+
+        <h2>Recommended Movies 🎬</h2>
+        <div class="recommendations" id="recommendationsList">
+            <!-- AI Recommended Movies Will Appear Here -->
+        </div>
+    </div>
+
+    <script>
+        const moviesDatabase = {
+            "Action": ["Mad Max: Fury Road", "John Wick", "Gladiator", "The Dark Knight", "Avengers: Endgame"],
+            "Comedy": ["Superbad", "The Hangover", "Step Brothers", "Dumb and Dumber", "Anchorman"],
+            "Drama": ["Forrest Gump", "The Shawshank Redemption", "The Godfather", "Titanic", "Schindler's List"],
+            "Horror": ["The Conjuring", "A Nightmare on Elm Street", "It", "The Exorcist", "Hereditary"],
+            "Sci-Fi": ["Inception", "Interstellar", "Blade Runner 2049", "The Matrix", "Dune"]
+        };
+
+        function getRecommendations() {
+            let genre = document.getElementById("genreSelect").value;
+            let recommendationsList = document.getElementById("recommendationsList");
+            recommendationsList.innerHTML = "";
+
+            let recommendedMovies = moviesDatabase[genre];
+
+            if (!recommendedMovies || recommendedMovies.length === 0) {
+                recommendationsList.innerHTML = "<p>No recommendations available.</p>";
+                return;
+            }
+
+            recommendedMovies.forEach(movie => {
+                let div = document.createElement("div");
+                div.className = "movie-item";
+                div.innerHTML = `<strong>${movie}</strong>`;
+                recommendationsList.appendChild(div);
+            });
+        }
+    </script>
+
+</body>
+</html>

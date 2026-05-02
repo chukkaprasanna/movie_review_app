@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile</title>
+    <style>
+         body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    background: url("images/profile.jpg") no-repeat center center fixed;
+    background-size: cover;
+}
+
+
+        .navbar {
+            background: black;
+            padding: 10px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            display: inline-block;
+        }
+
+        .profile-container {
+            max-width: 600px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .profile-pic {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 3px solid #FFD700;
+            margin: 10px auto;
+            display: block;
+        }
+
+        .user-info {
+            font-size: 1.2rem;
+            margin-top: 10px;
+        }
+
+        .reviews-list {
+            margin-top: 20px;
+            padding: 0;
+            list-style: none;
+        }
+
+        .review-item {
+            background: lightyellow;
+            margin: 10px auto;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <div class="navbar">
+        <a href="index.html">Home</a>
+        <a href="search.html">Search Movies</a>
+        <a href="reviews.html">User Reviews</a>
+        <a href="write-review.html">Write Review</a>
+        <a href="profile.html">Profile</a>
+    </div>
+
+    <h1>User Profile</h1>
+
+    <div class="profile-container">
+        <img src="https://via.placeholder.com/100" alt="Profile Picture" class="profile-pic">
+        <div class="user-info">
+            <p><strong>Name:</strong> <span id="userName">Guest</span></p>
+            <p><strong>Email:</strong> <span id="userEmail">guest@example.com</span></p>
+        </div>
+    </div>
+
+    <h2>Your Reviews</h2>
+    <ul class="reviews-list" id="reviewsList">
+        <!-- User reviews will appear here -->
+    </ul>
+
+    <script>
+        // Dummy user info (replace with real user data if login is implemented)
+        let userData = {
+            name: "John Doe",
+            email: "johndoe@example.com"
+        };
+
+        document.getElementById("userName").textContent = userData.name;
+        document.getElementById("userEmail").textContent = userData.email;
+
+        function displayUserReviews() {
+            let reviews = JSON.parse(localStorage.getItem("reviews")) || [];
+            let reviewsList = document.getElementById("reviewsList");
+            reviewsList.innerHTML = "";
+
+            if (reviews.length === 0) {
+                reviewsList.innerHTML = "<p>No reviews submitted yet.</p>";
+                return;
+            }
+
+            reviews.forEach((review, index) => {
+                let li = document.createElement("li");
+                li.className = "review-item";
+                li.innerHTML = `<strong>${review.movie}</strong> - ⭐ ${review.rating}/5 <br> ${review.text}`;
+                reviewsList.appendChild(li);
+            });
+        }
+
+        window.onload = displayUserReviews;
+    </script>
+
+</body>
+</html>

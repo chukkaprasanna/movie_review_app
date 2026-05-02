@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Write a Review</title>
+    <style>
+         body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    background: url("images/about_contact.jpg") no-repeat center center fixed;
+    background-size: cover;
+}
+
+        .navbar {
+            background: black;
+            padding: 10px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            display: inline-block;
+        }
+
+        h1 {
+            margin-top: 20px;
+        }
+
+        .review-container {
+            max-width: 600px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        label {
+            font-size: 1.2rem;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+        }
+
+        .rating {
+            display: flex;
+            justify-content: center;
+            margin: 10px 0;
+        }
+
+        .star {
+            font-size: 30px;
+            cursor: pointer;
+            color: gray;
+        }
+
+        .star.selected {
+            color: gold;
+        }
+
+        button {
+            padding: 10px;
+            margin-top: 10px;
+            border: none;
+            background: orange;
+            color: white;
+            font-size: 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: darkorange;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <div class="navbar">
+        <a href="index.html">Home</a>
+        <a href="search.html">Search Movies</a>
+        <a href="reviews.html">User Reviews</a>
+        <a href="login.html">Login</a>
+    </div>
+
+    <h1>Write a Review</h1>
+    
+    <div class="review-container">
+        <label for="movieName">Movie Name:</label>
+        <input type="text" id="movieName" placeholder="Enter movie name">
+
+        <h2>Rate the Movie</h2>
+        <div class="rating" id="rating">
+            <span class="star" onclick="setRating(1)">★</span>
+            <span class="star" onclick="setRating(2)">★</span>
+            <span class="star" onclick="setRating(3)">★</span>
+            <span class="star" onclick="setRating(4)">★</span>
+            <span class="star" onclick="setRating(5)">★</span>
+        </div>
+
+        <h2>Your Review</h2>
+        <textarea id="reviewInput" rows="4" placeholder="Write your review..."></textarea>
+        <button onclick="submitReview()">Submit</button>
+    </div>
+
+    <script>
+        let selectedRating = 0;
+
+        function setRating(rating) {
+            selectedRating = rating;
+            let stars = document.querySelectorAll(".star");
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.add("selected");
+                } else {
+                    star.classList.remove("selected");
+                }
+            });
+        }
+
+        function submitReview() {
+            let movieName = document.getElementById("movieName").value;
+            let reviewText = document.getElementById("reviewInput").value;
+
+            if (movieName.trim() === "" || reviewText.trim() === "" || selectedRating === 0) {
+                alert("Please fill all fields and select a rating!");
+                return;
+            }
+
+            let reviews = JSON.parse(localStorage.getItem("reviews")) || [];
+            let newReview = {
+                movie: movieName,
+                rating: selectedRating,
+                text: reviewText
+            };
+            reviews.push(newReview);
+            localStorage.setItem("reviews", JSON.stringify(reviews));
+
+            alert("Review submitted successfully!");
+            window.location.href = "reviews.html"; // Redirect to reviews page
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Reviews</title>
+    <style>
+         body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    background: url("images/reviews.jpg") no-repeat center center fixed;
+    background-size: cover;
+}
+
+
+        .navbar {
+            background: black;
+            padding: 10px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            display: inline-block;
+        }
+
+        h1 {
+            margin-top: 20px;
+        }
+
+        .review-container {
+            max-width: 600px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+        }
+
+        button {
+            padding: 10px;
+            margin-top: 10px;
+            border: none;
+            background: orange;
+            color: white;
+            font-size: 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: darkorange;
+        }
+
+        .reviews-list {
+            margin-top: 20px;
+            padding: 0;
+            list-style: none;
+        }
+
+        .review-item {
+            background: lightyellow;
+            margin: 10px auto;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <div class="navbar">
+        <a href="index.html">Home</a>
+        <a href="search.html">Search Movies</a>
+        <a href="reviews.html">User Reviews</a>
+        <a href="login.html">Login</a>
+    </div>
+
+    <h1>User Reviews</h1>
+    
+    <div class="review-container">
+        <h2>Add Your Review</h2>
+        <textarea id="reviewInput" rows="4" placeholder="Write your review..."></textarea>
+        <button onclick="addReview()">Submit</button>
+    </div>
+
+    <h2>Read Reviews</h2>
+    <ul class="reviews-list" id="reviewsList">
+        <!-- User reviews will appear here -->
+    </ul>
+
+    <script>
+        function addReview() {
+            let reviewText = document.getElementById("reviewInput").value;
+            if (reviewText.trim() === "") {
+                alert("Please enter a review!");
+                return;
+            }
+
+            let reviews = JSON.parse(localStorage.getItem("reviews")) || [];
+            reviews.push(reviewText);
+            localStorage.setItem("reviews", JSON.stringify(reviews));
+
+            displayReviews();
+            document.getElementById("reviewInput").value = "";
+        }
+
+        function displayReviews() {
+            let reviews = JSON.parse(localStorage.getItem("reviews")) || [];
+            let reviewsList = document.getElementById("reviewsList");
+            reviewsList.innerHTML = "";
+
+            reviews.forEach((review, index) => {
+                let li = document.createElement("li");
+                li.className = "review-item";
+                li.innerHTML = `<strong>Review ${index + 1}:</strong> ${review}`;
+                reviewsList.appendChild(li);
+            });
+        }
+
+        window.onload = displayReviews;
+    </script>
+
+</body>
+</html>

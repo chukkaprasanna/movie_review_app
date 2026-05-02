@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search & Filter Movies</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+        }
+
+        h1 {
+            margin-top: 20px;
+        }
+
+        .search-container {
+            margin: 20px auto;
+            max-width: 400px;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .movies-list {
+            margin-top: 20px;
+            padding: 0;
+            list-style: none;
+        }
+
+        .movie-item {
+            background: white;
+            margin: 10px auto;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+            max-width: 400px;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>Search & Filter Movies</h1>
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Search for movies..." onkeyup="filterMovies()">
+        
+        <select id="genreFilter" onchange="filterMovies()">
+            <option value="">All Genres</option>
+            <option value="Action">Action</option>
+            <option value="Sci-Fi">Sci-Fi</option>
+            <option value="Drama">Drama</option>
+            <option value="Comedy">Comedy</option>
+        </select>
+
+        <select id="yearFilter" onchange="filterMovies()">
+            <option value="">All Years</option>
+        </select>
+
+        <button onclick="resetFilters()">Reset Filters</button>
+    </div>
+
+    <ul class="movies-list" id="moviesList">
+        <li class="movie-item" data-title="Inception" data-genre="Sci-Fi" data-year="2010">🎥 Inception (2010) - Sci-Fi</li>
+        <li class="movie-item" data-title="Avengers" data-genre="Action" data-year="2019">🎥 Avengers: Endgame (2019) - Action</li>
+        <li class="movie-item" data-title="Interstellar" data-genre="Sci-Fi" data-year="2014">🎥 Interstellar (2014) - Sci-Fi</li>
+        <li class="movie-item" data-title="Joker" data-genre="Drama" data-year="2019">🎥 Joker (2019) - Drama</li>
+        <li class="movie-item" data-title="The Batman" data-genre="Action" data-year="2022">🎥 The Batman (2022) - Action</li>
+        <li class="movie-item" data-title="Deadpool" data-genre="Comedy" data-year="2016">🎥 Deadpool (2016) - Comedy</li>
+    </ul>
+
+    <script>
+        // Populate years dynamically from movie list
+        function populateYears() {
+            let movieItems = document.querySelectorAll(".movie-item");
+            let yearSet = new Set();
+
+            movieItems.forEach(movie => {
+                yearSet.add(movie.getAttribute("data-year"));
+            });
+
+            let yearFilter = document.getElementById("yearFilter");
+            yearFilter.innerHTML = '<option value="">All Years</option>'; // Reset dropdown
+            Array.from(yearSet).sort((a, b) => b - a).forEach(year => {
+                let option = document.createElement("option");
+                option.value = year;
+                option.textContent = year;
+                yearFilter.appendChild(option);
+            });
+        }
+
+        // Filter movies based on search, genre, and year
+        function filterMovies() {
+            let searchValue = document.getElementById("searchInput").value.toLowerCase();
+            let genreValue = document.getElementById("genreFilter").value;
+            let yearValue = document.getElementById("yearFilter").value;
+            let movies = document.querySelectorAll(".movie-item");
+
+            movies.forEach(movie => {
+                let title = movie.getAttribute("data-title").toLowerCase();
+                let genre = movie.getAttribute("data-genre");
+                let year = movie.getAttribute("data-year");
+
+                let matchesSearch = title.includes(searchValue);
+                let matchesGenre = genreValue === "" || genre === genreValue;
+                let matchesYear = yearValue === "" || year === yearValue;
+
+                if (matchesSearch && matchesGenre && matchesYear) {
+                    movie.classList.remove("hidden");
+                } else {
+                    movie.classList.add("hidden");
+                }
+            });
+        }
+
+        // Reset filters to default
+        function resetFilters() {
+            document.getElementById("searchInput").value = "";
+            document.getElementById("genreFilter").value = "";
+            document.getElementById("yearFilter").value = "";
+            filterMovies();
+        }
+
+        // Load years when page loads
+        window.onload = populateYears;
+    </script>
+</body>
+</html>

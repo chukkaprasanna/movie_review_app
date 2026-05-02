@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Details - Inception</title>
+    <style>
+        /* Apply yellow gradient background */
+        body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    background: url("images/about_contact.jpg") no-repeat center center fixed;
+    background-size: cover;
+}
+
+        /* Movie container */
+        .movie-container {
+    background: rgba(255, 255, 255, 0.8);
+    padding: 20px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    
+    /* Centering */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+
+        /* Movie poster */
+        .movie-poster {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        /* Movie title */
+        h1 {
+            font-size: 1.8rem;
+            margin: 10px 0;
+        }
+
+        /* Rating stars */
+        .stars {
+            font-size: 1.5rem;
+            color: #FFD700;
+            cursor: pointer;
+        }
+
+        /* Trailer button */
+        .trailer-button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            font-size: 1rem;
+            border: none;
+            background: #FF4500;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .trailer-button:hover {
+            background: #D84315;
+        }
+    </style>
+</head>
+<body>
+    <div class="movie-container">
+        <img src="https://m.media-amazon.com/images/I/81p+xe8cbnL._AC_SY679_.jpg" alt="Inception Poster" class="movie-poster">
+        <h1>Inception</h1>
+        <p><strong>Director:</strong> Christopher Nolan</p>
+        <p><strong>Genre:</strong> Sci-Fi, Action</p>
+        <p><strong>Release Year:</strong> 2010</p>
+
+        <!-- Rating System -->
+        <p><strong>Rate this Movie:</strong></p>
+        <div class="stars" onclick="rateMovie(event)">
+            ★ ★ ★ ★ ★
+        </div>
+
+        <!-- Trailer Button -->
+        <button class="trailer-button" onclick="watchTrailer()">🎬 Watch Trailer</button>
+    </div>
+
+    <script>
+        function rateMovie(event) {
+            alert("Thank you for rating this movie! ⭐");
+        }
+
+        function watchTrailer() {
+            window.open("https://www.youtube.com/watch?v=YoHD9XEInc0", "_blank");
+        }
+    </script>
+</body>
+</html>
